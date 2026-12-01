@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Publicaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="publicaciones.length > 0; else sinPublicaciones">
+    <app-tarjeta-publicacion
+      *ngFor="let item of publicaciones"
+      [publicacion]="item"
+      (eliminarSolicitado)="abrirConfirmacionEliminacion($event)"
+    ></app-tarjeta-publicacion>
+  </ion-list>
+
+  <ng-template #sinPublicaciones>
+    <div class="estado-vacio ion-padding ion-text-center">
+      <ion-text color="medium">
+        <p>Aún no hay publicaciones registradas.</p>
+        <p><small>Presiona el botón "+" para crear el primer aviso.</small></p>
+      </ion-text>
+    </div>
+  </ng-template>
+
+  <app-modal-confirmacion
+    [abierta]="modalEliminacionAbierto"
+    [publicacion]="publicacionSeleccionada"
+    (cancelar)="cerrarModalEliminacion()"
+    (confirmar)="confirmarEliminacion($event)"
+  ></app-modal-confirmacion>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button
+      color="primary"
+      aria-label="Crear publicación"
+      (click)="irACrearPublicacion()"
+    >
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

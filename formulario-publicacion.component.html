@@ -1,0 +1,84 @@
+<form
+  [formGroup]="formularioPublicacion"
+  (ngSubmit)="onSubmit()"
+  class="formulario-publicacion"
+  novalidate
+>
+  <ion-item lines="none" class="campo-formulario">
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input
+      type="text"
+      formControlName="titulo"
+      placeholder="Ej. Mascota perdida"
+    ></ion-input>
+  </ion-item>
+
+  <div *ngIf="mostrarErrorTitulo()" class="mensaje-error">
+    <small *ngIf="formularioPublicacion.get('titulo')?.errors?.['required']">
+      El título es obligatorio.
+    </small>
+    <small *ngIf="formularioPublicacion.get('titulo')?.errors?.['minlength']">
+      El título debe tener al menos 5 caracteres.
+    </small>
+  </div>
+
+  <div class="seccion-fotografia">
+    <ion-button
+      type="button"
+      color="dark"
+      (click)="tomarFotografia()"
+      class="boton-fotografia"
+    >
+      <ion-icon slot="start" name="camera-outline"></ion-icon>
+      FOTOGRAFÍA
+    </ion-button>
+
+    <ion-img
+      *ngIf="fotoCapturadaBase64"
+      [src]="fotoCapturadaBase64"
+      alt="Vista previa de la fotografía capturada"
+      class="vista-previa-foto"
+    ></ion-img>
+  </div>
+
+  <div *ngIf="mostrarErrorFotografia()" class="mensaje-error">
+    <small>Debes capturar una fotografía antes de guardar el aviso.</small>
+  </div>
+
+  <div *ngIf="errorCamara" class="mensaje-error">
+    <small>{{ errorCamara }}</small>
+  </div>
+
+  <ion-item lines="none" class="campo-formulario">
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea
+      rows="4"
+      formControlName="descripcion"
+      placeholder="Describe los detalles relevantes del aviso (mínimo 20 caracteres)..."
+    ></ion-textarea>
+  </ion-item>
+
+  <div *ngIf="mostrarErrorDescripcion()" class="mensaje-error">
+    <small *ngIf="formularioPublicacion.get('descripcion')?.errors?.['required']">
+      La descripción es obligatoria.
+    </small>
+    <small *ngIf="formularioPublicacion.get('descripcion')?.errors?.['minlength']">
+      La descripción debe tener al menos 20 caracteres.
+    </small>
+  </div>
+
+  <div *ngIf="mensajeValidacionGeneral" class="mensaje-error">
+    <small>{{ mensajeValidacionGeneral }}</small>
+  </div>
+
+  <div class="contenedor-guardar">
+    <ion-button
+      type="button"
+      color="primary"
+      class="boton-guardar"
+      (click)="onSubmit()"
+    >
+      GUARDAR
+    </ion-button>
+  </div>
+</form>

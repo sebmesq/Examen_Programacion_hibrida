@@ -1,0 +1,26 @@
+<p>tarjeta-publicacion works!</p><ion-item lines="full" class="tarjeta-publicacion">
+  <ion-img
+    *ngIf="publicacion?.fotoBase64"
+    [src]="publicacion.fotoBase64"
+    [alt]="publicacion.titulo"
+    slot="start"
+    class="miniatura-publicacion"
+  ></ion-img>
+
+  <ion-label class="ion-text-wrap">
+    <h2 class="titulo-publicacion">{{ publicacion?.titulo }}</h2>
+    <p class="fecha-publicacion">
+      {{ publicacion?.fechaCreacion | date: 'yyyy-MM-dd' }}
+    </p>
+  </ion-label>
+
+  <ion-button
+    slot="end"
+    fill="clear"
+    color="primary"
+    aria-label="Eliminar publicación"
+    (click)="onSolicitarEliminacion()"
+  >
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>

@@ -1,0 +1,33 @@
+<ion-modal [isOpen]="abierta" (didDismiss)="onCancelar()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Confirmar eliminación</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="onCancelar()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <ng-container *ngIf="publicacion as avisoActual">
+        <p>
+          ¿Estás seguro de que deseas eliminar la publicación
+          <strong>"{{ avisoActual.titulo }}"</strong>?
+        </p>
+        <ion-text color="medium">
+          <p><small>Esta acción quitará el aviso del listado guardado.</small></p>
+        </ion-text>
+
+        <div class="acciones-modal">
+          <ion-button fill="outline" color="medium" (click)="onCancelar()">
+            Cancelar
+          </ion-button>
+          <ion-button color="danger" (click)="onConfirmar()">
+            Eliminar
+          </ion-button>
+        </div>
+      </ng-container>
+    </ion-content>
+  </ng-template>
+</ion-modal>

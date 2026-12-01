@@ -1,0 +1,7 @@
+{
+  "name": "peorEsNada",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
